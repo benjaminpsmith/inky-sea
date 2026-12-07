@@ -1,20 +1,23 @@
 #include "frame_buffer.hpp"
-#include "color.hpp"
+#include <algorithm>
 
-FrameBuffer(uint8_t width, uint8_t height) {
-
-    _width = width;
-    _height = height;
-
-    buffer.assign((_width * _height), 0);
+// Constructors
+FrameBuffer::FrameBuffer(uint16_t width, uint16_t height)
+    : _width(width),
+      _height(height),
+      _buffer(static_cast<std::size_t>(width) * height, Color::WHITE) 
+{
 }
 
-bool set_pixel(uint16_t x, uint16_t y, uint8_t pixel) {
+// Common Functions
+bool FrameBuffer::set_pixel(uint16_t x, uint16_t y, Color pixel) {
 
     if (x >= _width || y >= _height)
         return false;
 
     // TODO: Add validation for pixel color (decided later e.g. b,w,y,r)
+    if (!is_valid_color(pixel))
+        return false;
 
     uint32_t index = y * _width + x;
     _buffer.at(index) = pixel;
@@ -22,29 +25,27 @@ bool set_pixel(uint16_t x, uint16_t y, uint8_t pixel) {
     return true;
 }
 
+std::optional<Color> FrameBuffer::get_pixel(uint16_t x, uint16_t y) {
 
+    if (x >= _width || y >= _height)
+        return std::nullopt;
 
-bool FrameBuffer::set_width(uint16_t width) {
-
-    this.width = width;
+    uint32_t index = y * _width + x;
+    return _buffer.at(index);
 }
 
-uint16_t FrameBuffer::get_width(void) {
+void FrameBuffer::clear(void) {
 
-    return this.width;
+    std::fill(_buffer.begin(), _buffer.end(), Color::WHITE);
 }
 
-bool FrameBuffer::set_height(uint16_t height) {
+// Setters and Getters
+uint16_t FrameBuffer::get_width(void) const {
 
-    this.height = height;
+    return _width;
 }
 
-uint16_t FrameBuffer::get_height(void) {
+uint16_t FrameBuffer::get_height(void) const {
 
-    return this.height;
-}
-
-bool FrameBuffer::clear(void) {
-
-
+    return _height;
 }

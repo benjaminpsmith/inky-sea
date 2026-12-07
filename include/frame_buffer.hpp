@@ -2,14 +2,17 @@
 
 #include <stdbool.h>
 #include <cstdint>
+#include <optional>
+#include <vector>
+#include "color.hpp"
 
 class FrameBuffer {
 
     // Member Variables
     private:
-        uint16_t _width  = 0;
-        uint16_t _height = 0;
-        std::vector<uint8_t> _buffer;
+        const uint16_t _width;
+        const uint16_t _height;
+        std::vector<Color> _buffer;
     protected:
     public:
 
@@ -21,19 +24,17 @@ class FrameBuffer {
     public:
     
         // Constructors
-        FrameBuffer(uint8_t width, uint8_t height);
+        FrameBuffer(uint16_t width, uint16_t height);
 
         // Common Functions
-        bool set_pixel(uint16_t x, uint16_t y, uint8_t pixel);
+        bool set_pixel(uint16_t x, uint16_t y, Color pixel);
 
+        std::optional<Color> get_pixel(uint16_t x, uint16_t y);
 
+        void clear(void);
 
         // Setters and Getters
-        bool set_width(uint16_t width);
+        uint16_t get_width(void) const;
 
-        uint16_t get_width(void);
-
-        bool set_height(uint16_t height);
-
-        uint16_t get_height(void);
-}
+        uint16_t get_height(void) const;
+};

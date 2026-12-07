@@ -1,0 +1,2 @@
+/usr/bin/ar qc libinky.a CMakeFiles/inky.dir/src/frame_buffer.cpp.o CMakeFiles/inky.dir/src/inky_display.cpp.o CMakeFiles/inky.dir/src/inky_jd79668.cpp.o
+/usr/bin/ranlib libinky.a

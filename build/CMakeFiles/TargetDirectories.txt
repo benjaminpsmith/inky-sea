@@ -1,0 +1,5 @@
+/home/dev/projects/inky-sea/build/CMakeFiles/inky.dir
+/home/dev/projects/inky-sea/build/CMakeFiles/frame_buffer_test.dir
+/home/dev/projects/inky-sea/build/CMakeFiles/test.dir
+/home/dev/projects/inky-sea/build/CMakeFiles/edit_cache.dir
+/home/dev/projects/inky-sea/build/CMakeFiles/rebuild_cache.dir
