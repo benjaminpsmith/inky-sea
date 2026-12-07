@@ -49,3 +49,8 @@ uint16_t FrameBuffer::get_height(void) const {
 
     return _height;
 }
+
+const std::vector<Color>& FrameBuffer::get_buffer() const {
+    
+    return _buffer;
+}

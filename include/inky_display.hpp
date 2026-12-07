@@ -6,10 +6,10 @@
 class InkyDisplay {
 
     private:
-        FrameBuffer _fb;
         std::vector<Color> _valid_colors;
 
     protected:
+        FrameBuffer _fb;
 
     public:
 
@@ -39,7 +39,7 @@ class InkyDisplay {
             return _fb.set_pixel(x, y, pixel);
         };
 
-        virtual void show() const = 0;
+        virtual void orient() const = 0;
 
         virtual ~InkyDisplay() = default;
 

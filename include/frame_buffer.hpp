@@ -37,4 +37,6 @@ class FrameBuffer {
         uint16_t get_width(void) const;
 
         uint16_t get_height(void) const;
+
+        const std::vector<Color>& get_buffer() const;
 };
